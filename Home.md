@@ -2,3 +2,4 @@ Welcome to the Community Support wiki for the [Hosted Service](https://thegraph.
 
 * [Frequently Asked Questions](faq)
 * [Common Problems](common-problems)
+* [Common Patterns](common-patterns)
