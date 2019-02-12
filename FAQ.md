@@ -1,4 +1,4 @@
-## How to best represent Ethereum addresses in the GraphQL schema?
+## How to represent Ethereum addresses in the GraphQL schema?
 
 For this, the built-in `Bytes` type can be used.
 
