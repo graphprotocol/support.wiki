@@ -53,3 +53,23 @@ entity.address = event.params.address
 # Save
 entity.save()
 ```
+
+## How do I push a value to an array in an entity?
+
+Arrays are defined in the schema as e.g.
+```graphql
+type YourType @entity {
+  numbers: [BigInt!]!
+}
+```
+In mappings, you can then access this prop via `entity.numbers` to read it. Unfortunately, pushing values to this array isn't as easy as
+```typescript
+# This will not work
+entity.numbers.push(BigInt.fromI32(100))
+```
+This is because `entity.numbers` creates a new array with values converted to types that are easy to work with in AssemblyScript. As a result, you have to explicitly set the prop to a new value:
+```typescript
+let numbers = entity.numbers
+numbers.push(BigInt.fromI32(100))
+entity.numbers = numbers
+```
