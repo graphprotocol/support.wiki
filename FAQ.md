@@ -6,7 +6,7 @@ It depends. Right now, indexing Ethereum contracts is done by handling Ethereum 
 
 Supporting _any_ ERC20 token—such as those listed on decentralized exchanges—is planned.
 
-# GraphQL Schema
+# GraphQL Schemas
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
 
