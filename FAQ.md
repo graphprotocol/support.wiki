@@ -11,7 +11,7 @@ let entity = new YourType(event.params.id.toHex())
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
 
-For this, the built-in `Bytes` type can be used.
+For this, the built-in `Bytes` type can be used. In the GraphQL API for the subgraph, values of type `Bytes` will be represented as hexadecimal strings.
 
 ```graphql
 type YourType @entity {
