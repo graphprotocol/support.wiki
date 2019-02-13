@@ -10,7 +10,7 @@ Supporting _any_ ERC20 tokenâ€”such as those listed on decentralized exchangesâ€
 
 Examples would be the number of entities returned or the average value of a field across many entities. This is planned but currently not supported.
 
-## Graph CLI
+# Graph CLI
 
 ## When do I need to run `yarn codegen` / `graph codegen`?
 
