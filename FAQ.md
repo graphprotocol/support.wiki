@@ -14,7 +14,7 @@ Examples would be the number of entities returned or the average value of a fiel
 
 ## When do I need to run `yarn codegen` / `graph codegen`?
 
-You'll have to run this every time you change the GraphQL schema or the ABIs of your subgraph. This is because `graph codegen` generates AssemblyScript types for all entity types in the schema and all smart contracts and events in the subgraph ABIs.
+It's a good idea to re-run this after every time you change the GraphQL schema or the ABIs of your subgraph. This is because `graph codegen` generates AssemblyScript types for all entity types in the schema and all smart contracts and events in the subgraph ABIs.
 
 # GraphQL Schemas
 
