@@ -54,15 +54,15 @@ if (entity == null) {
 
 After creating or loading an entity, you can read and write its properties as if they were regular JavaScript object fields. You can then save the entity back to the store with `.save()`:
 ```typescript
-# Read
+// Read
 entity.bigNumber + BigInt.fromI32(10)
 entity.address
 
-# Write
+// Write
 entity.bigNumber = entity.bigNumber + BigInt.from(5)
 entity.address = event.params.address
 
-# Save
+// Save
 entity.save()
 ```
 
@@ -76,11 +76,12 @@ type YourType @entity {
 ```
 In mappings, you can then access this prop via `entity.numbers` to read it. Unfortunately, pushing values to this array isn't as easy as
 ```typescript
-# This will not work
+// This will not work
 entity.numbers.push(BigInt.fromI32(100))
 ```
 This is because `entity.numbers` creates a new array with values converted to types that are easy to work with in AssemblyScript. As a result, you have to explicitly set the prop to a new value:
 ```typescript
+// This will work
 let numbers = entity.numbers
 numbers.push(BigInt.fromI32(100))
 entity.numbers = numbers
