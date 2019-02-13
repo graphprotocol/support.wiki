@@ -6,6 +6,10 @@ It depends. Right now, indexing Ethereum contracts is done by handling Ethereum 
 
 Supporting _any_ ERC20 token—such as those listed on decentralized exchanges—is planned.
 
+## Does the GraphQL API support aggregates?
+
+Examples would be the number of entities returned or the average value of a field across many entities. This is planned but currently not supported.
+
 # GraphQL Schemas
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
