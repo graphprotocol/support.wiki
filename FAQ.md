@@ -18,3 +18,34 @@ type YourType @entity {
   owner: Bytes! # Note: not Address or String
 }
 ```
+
+## How do I load an existing entity?
+
+If you are 100% certain that the entity already exists—maybe it is guaranteed that another event that creates it will be called first—, you can do the following:
+```typescript
+let entity = YourType.load(entityId) as YourType
+```
+
+If your goal is to create entities lazily, you can do this:
+```typescript
+let entity = YourType.load(entityId)
+if (entity == null) {
+  entity = new YourType(entityId)
+}
+```
+
+## How do I modify an entity?
+
+After creating or loading an entity, you can read and write its properties as if they were regular JavaScript object fields. You can then save the entity back to the store with `.save()`:
+```typescript
+# Read
+entity.bigNumber + BigInt.fromI32(10)
+entity.address
+
+# Write
+entity.bigNumber = entity.bigNumber + BigInt.from(5)
+entity.address = event.params.address
+
+# Save
+entity.save()
+```
