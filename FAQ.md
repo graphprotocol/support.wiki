@@ -1,3 +1,11 @@
+# Supported Features
+
+## Is it possible to index ERC20 token contracts?
+
+It depends. Right now, indexing Ethereum contracts is implemented by handling Ethereum events. If your ERC20 token contract emits `Transfer` events and others, it is possible to write a subgraph for it.
+
+Supporting _any_ ERC20 token—such as those listed on decentralized exchanges—is planned.
+
 # GraphQL Schema
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
