@@ -1,6 +1,6 @@
 # Supported Features
 
-## Is it possible to index ERC20 token contracts?
+## Does The Graph support ERC20 tokens?
 
 It depends. Right now, indexing Ethereum contracts is implemented by handling Ethereum events. If your ERC20 token contract emits `Transfer` events and others, it is possible to write a subgraph for it.
 
