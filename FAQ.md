@@ -54,7 +54,7 @@ entity.address = event.params.address
 entity.save()
 ```
 
-## How do I push a value to an array in an entity?
+## How do I update the array property of an entity?
 
 Arrays are defined in the schema as e.g.
 ```graphql
