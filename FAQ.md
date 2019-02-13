@@ -1,4 +1,4 @@
-## How do I turn a `BigInt` or an `Address` into an entity ID?
+## How do I use a `BigInt` or `Address` as an entity ID?
 
 Entity IDs need to be strings, so it may not obvious that
 ```typescript
