@@ -16,6 +16,9 @@ Yes, it is as simple as adding them both to the subgraph manifest. See the [0x s
 ## Can a subgraph track smart contracts that are created dynamically by a factory?
 Not right now, but we are working on this as we speak! It should be supported soon. 
 
+## Does it work with Vyper Contracts?
+Yes! See the [Uniswap Subgraph](https://github.com/graphprotocol/uniswap-subgraph) for an implementation.
+
 # Graph CLI
 
 ## When do I need to run `yarn codegen` / `graph codegen`?
@@ -32,6 +35,9 @@ Yes! Please check out the [Origin Subgraph](https://github.com/graphprotocol/ori
 
 You will need the IPFS content hash of the file you are looking for. These start with `Qm`. See the [Origin Subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67) for an implementation.
 
+## BigInts and Floating Point Numbers
+We do not support conversion of BigInts to floating point numbers in AssemblyScript. The best thing to do is to keep the number as a BigInt, and do BigInt math as much as possible, since it is impossible to store larger integers than `u64` in AssemblyScript. We are adding more functionality to our BigInt library, and you can [follow this here](https://github.com/graphprotocol/graph-ts/issues/35).
+
 # GraphQL Schemas
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
@@ -43,6 +49,9 @@ type YourType @entity {
   owner: Bytes! # Note: not Address or String
 }
 ```
+
+## When should I use the `!` in GraphQL
+If you are certain the field should never be null, use this. Ultimately you should try to use it as much as possible, and you should understand your subgraph enough to know when data fields can and can't be null. 
 
 # Mappings
 
