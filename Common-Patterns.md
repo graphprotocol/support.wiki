@@ -43,4 +43,4 @@ One of the advantages of proxy contracts are that they allow you to upgrade the 
 
 ## AssemblyScript
 ### Helper Functions
-We have added a file with a few helper functions, that add functionality to the AssemblyScript Library. (See them here](https://github.com/graphprotocol/graph-ts/blob/dave/helper-functions/helper-functions.ts)
+We have added a file with a few helper functions, that add functionality to the AssemblyScript Library. [See them here](https://github.com/graphprotocol/graph-ts/blob/dave/helper-functions/helper-functions.ts)
