@@ -10,6 +10,12 @@ Supporting _any_ ERC20 tokenâ€”such as those listed on decentralized exchangesâ€
 
 Examples would be the number of entities returned or the average value of a field across many entities. This is planned but currently not supported.
 
+## Can a subgraph track multiple versions of smart contracts?
+Yes, it is as simple as adding them both to the subgraph manifest. See the [0x subgraph](https://github.com/graphprotocol/0x-subgraph/blob/master/subgraph.yaml) for an example. 
+
+## Can a subgraph track smart contracts that are created dynamically by a factory?
+Not right now, but we are working on this as we speak! It should be supported soon. 
+
 # Graph CLI
 
 ## When do I need to run `yarn codegen` / `graph codegen`?
@@ -20,11 +26,11 @@ It's a good idea to re-run this every time you make a change to the GraphQL sche
 
 ## Can graph-ts Parse JSON?
 
-Yes! Please check out https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L68 for an implementation of it. 
+Yes! Please check out the [Origin Subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L68) for an implementation of it. 
 
 ## How Can I Read data off IPFS?
 
-You will need the IPFS content hash of the file you are looking for. These start with `Qm`. See https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67 for an implementation
+You will need the IPFS content hash of the file you are looking for. These start with `Qm`. See the [Origin Subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67) for an implementation.
 
 # GraphQL Schemas
 
@@ -105,3 +111,22 @@ entity.numbers = numbers
 
 ## When should I use the Ethereum Block and Ethereum Transaction API?
 You can access block data with `event.block` and transaction data with `event.transaction`. These are both really valuable to record in your mappings. It is up to you where and when you want to use this data, but adding this data can be very valuable when filtering GraphQL queries. 
+
+## Should I query the public getters for data, or just use the data emitted from Events?
+This is up to you. But keep in mind, the mappings will run much slower if you use the public getters. This is because the Graph Node will have to ping the Ethereum Node (i.e. Infura), and wait for the response. This adds a lot of time for syncing over 7 million blocks. If you can, avoid using the public getters if you can get all the data from events. But if the data isn't available in an event, then by all means, use the getters!
+
+## Should I delete my Entities if they are deleted on the smart contract storage?
+This is up to you. If you want you subgraph to have the exact same storage as the smart contract, then delete the entity with `store.remove(entity: string, id: string)`. But if you also want to keep historical data, then you don't need to delete it.
+
+## Can I Use a switch case statement?
+No! Sadly we found that there are some weird errors that happen in the AssemblyScript compiler. It is best to just use some chained if else statements. Hopefully this is supported in AssemblyScript in the near future. 
+
+# Debugging a subgraph
+## Why do I have to sync from block 0 everytime I redeploy? The iteration cycle takes forever!
+We are working on this, follow [the issue on it here](https://github.com/graphprotocol/graph-node/issues/738).
+
+## What is the best way to test my subgraph?
+If you have your own smart contracts, and they are not on mainnet or testnet, use ganache, and submit your own transactions and watch the subgraph update live! If you are creating a subgraph for contracts that exist on mainnet or testnet, it is useful to test them on mainnet. If you want to interact with the subgraph, then get some testnet Ether, and submit transactions to see it in action. 
+
+## How long will my subgraph take to sync?
+Syncing largely depends on how many transactions the contracts have done. We have seen subgraphs finish in under 5 minutes. And we have seen them take between 10-20 hours. If you are creating a subgraph for an ERC20 token with hundreds of thousands of transactions, such as DAI, it could take a few days. There are a lot of factors that affect this, such as your Ethereum node you have chosen to connect to, and how complex the mappings are. 
