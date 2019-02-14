@@ -23,10 +23,12 @@ This entity already exists in the store, but we are just updating the entities f
 
 ### Creating IDs for the entities
 ID's must be unique in the store. If the event doesn't emit a unique ID already, you can sometimes use `event.transaction.hash`. It is also common that a uniqueID gets concatenated with a counter, as seen below:
-`0-0x0000000000000000000000000000000000000001`
-`1-0x0000000000000000000000000000000000000001`
-`2-0x0000000000000000000000000000000000000001`
-As long as you can come up with uniqueIDS for each entity in a pattern that makes sense, you should be good to go. 
+```
+0-0x0000000000000000000000000000000000000001
+1-0x0000000000000000000000000000000000000001
+2-0x0000000000000000000000000000000000000001
+```
+As long as you can come up with unique IDS for each entity in a pattern that makes sense, you should be good to go. 
 
 ## Subgraph Manifest
 ### Switching Between Testnet and Mainnet
