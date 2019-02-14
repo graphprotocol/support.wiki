@@ -10,13 +10,16 @@ Supporting _any_ ERC20 tokenâ€”such as those listed on decentralized exchangesâ€
 
 Examples would be the number of entities returned or the average value of a field across many entities. This is planned but currently not supported.
 
-## Can a subgraph track multiple versions of smart contracts?
-Yes, it is as simple as adding them both to the subgraph manifest. See the [0x subgraph](https://github.com/graphprotocol/0x-subgraph/blob/master/subgraph.yaml) for an example. 
+## Can a subgraph index multiple versions of smart contracts?
 
-## Can a subgraph track smart contracts that are created dynamically by a factory?
-Not right now, but we are working on this as we speak! It should be supported soon. 
+Yes, it is as simple as adding them both to the subgraph manifest as separate data sources. See the [0x subgraph](https://github.com/graphprotocol/0x-subgraph/blob/master/subgraph.yaml) for an example. 
 
-## Does it work with Vyper Contracts?
+## Can a subgraph index smart contracts that are created dynamically?
+
+Not right now, but we are working on it.
+
+## Does The Graph support Vyper Contracts?
+
 Yes! See the [Uniswap Subgraph](https://github.com/graphprotocol/uniswap-subgraph) for an implementation.
 
 # Graph CLI
@@ -25,18 +28,19 @@ Yes! See the [Uniswap Subgraph](https://github.com/graphprotocol/uniswap-subgrap
 
 It's a good idea to re-run this every time you make a change to the GraphQL schema or the ABIs of your subgraph. This is because `graph codegen` generates AssemblyScript types for all entity types in the schema and all smart contracts and events in the subgraph ABIs.
 
-# Graph Typescript API (graph-ts)
+# Graph Typescript API (`graph-ts`)
 
-## Can graph-ts Parse JSON?
+## Is JSON parsing supported?
 
-Yes! Please check out the [Origin Subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L68) for an implementation of it. 
+Yes! Please check out the [Origin subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L68) for an implementation of it. 
 
-## How Can I Read data off IPFS?
+## How can I read IPFS data?
 
-You will need the IPFS content hash of the file you are looking for. These start with `Qm`. See the [Origin Subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67) for an implementation.
+You will need the IPFS content hash of the file you are looking for. These start with `Qm`. Then you can use `ipfs.cat(hash)` to read the file. See the [Origin subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67) for an example.
 
-## BigInts and Floating Point Numbers
-We do not support conversion of BigInts to floating point numbers in AssemblyScript. The best thing to do is to keep the number as a BigInt, and do BigInt math as much as possible, since it is impossible to store larger integers than `u64` in AssemblyScript. We are adding more functionality to our BigInt library, and you can [follow this here](https://github.com/graphprotocol/graph-ts/issues/35).
+## Are large floating point numbers supported?
+
+We do not support arbitrary size floating point numbers yet. The best thing to do is to keep the number as a BigInt and use BigInt math as much as possible,. We are adding more functionality to our BigInt library, see [this issue](https://github.com/graphprotocol/graph-ts/issues/35).
 
 # GraphQL Schemas
 
@@ -50,8 +54,9 @@ type YourType @entity {
 }
 ```
 
-## When should I use the `!` in GraphQL
-If you are certain the field should never be null, use this. Ultimately you should try to use it as much as possible, and you should understand your subgraph enough to know when data fields can and can't be null. 
+## What does the `!` in the GraphQL schema mean?
+
+It means that the value of a field may never be `null`. If you are certain the field can never be null, use `!`, as it is a useful hint for clients.
 
 # Mappings
 
@@ -105,12 +110,12 @@ type YourType @entity {
   numbers: [BigInt!]!
 }
 ```
-In mappings, you can then access this prop via `entity.numbers` to read it. Unfortunately, pushing values to this array isn't as easy as
+In mappings, you can then access this property via `entity.numbers` to read it. Unfortunately, pushing values to this array isn't as easy as
 ```typescript
 // This will not work
 entity.numbers.push(BigInt.fromI32(100))
 ```
-This is because `entity.numbers` creates a new array with values converted to types that are easy to work with in AssemblyScript. As a result, you have to explicitly set the prop to a new value:
+This is because `entity.numbers` creates a new array with values converted to types that are easy to work with in AssemblyScript. As a result, you have to explicitly set the property to a new value:
 ```typescript
 // This will work
 let numbers = entity.numbers
@@ -118,10 +123,12 @@ numbers.push(BigInt.fromI32(100))
 entity.numbers = numbers
 ```
 
-## When should I use the Ethereum Block and Ethereum Transaction API?
-You can access block data with `event.block` and transaction data with `event.transaction`. These are both really valuable to record in your mappings. It is up to you where and when you want to use this data, but adding this data can be very valuable when filtering GraphQL queries. 
+## When should I store Ethereum blocks and transactions in entities?
 
-## Should I query the public getters for data, or just use the data emitted from Events?
+You can access block data with `event.block` and transaction data with `event.transaction`. These are both valuable to record in your entities. It is up to you where and when you want to use this data, but adding block and transaction hashes, for instance, can be useful when filtering GraphQL queries. 
+
+## Should I query the public getters for data, or just use the data emitted from events?
+
 This is up to you. But keep in mind, the mappings will run much slower if you use the public getters. This is because the Graph Node will have to ping the Ethereum Node (i.e. Infura), and wait for the response. This adds a lot of time for syncing over 7 million blocks. If you can, avoid using the public getters if you can get all the data from events. But if the data isn't available in an event, then by all means, use the getters!
 
 ## Should I delete my Entities if they are deleted on the smart contract storage?
