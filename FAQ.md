@@ -16,6 +16,16 @@ Examples would be the number of entities returned or the average value of a fiel
 
 It's a good idea to re-run this every time you make a change to the GraphQL schema or the ABIs of your subgraph. This is because `graph codegen` generates AssemblyScript types for all entity types in the schema and all smart contracts and events in the subgraph ABIs.
 
+# Graph Typescript API (graph-ts)
+
+## Can graph-ts Parse JSON?
+
+Yes! Please check out https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L68 for an implementation of it. 
+
+## How Can I Read data off IPFS?
+
+You will need the IPFS content hash of the file you are looking for. These start with `Qm`. See https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67 for an implementation
+
 # GraphQL Schemas
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
@@ -92,3 +102,6 @@ let numbers = entity.numbers
 numbers.push(BigInt.fromI32(100))
 entity.numbers = numbers
 ```
+
+## When should I use the Ethereum Block and Ethereum Transaction API?
+You can access block data with `event.block` and transaction data with `event.transaction`. These are both really valuable to record in your mappings. It is up to you where and when you want to use this data, but adding this data can be very valuable when filtering GraphQL queries. 
