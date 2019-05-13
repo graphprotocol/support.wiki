@@ -149,4 +149,4 @@ Syncing largely depends on how many transactions the contracts have done. We hav
 
 # Explorer 
 ### I can't see my organization even though I granted access to The Graph on signup. 
-If you don't see the organization in the list of accounts on your Dashboard, it might be that it has the "Access Restricted" policy. In order to let The Graph view your organization, you need to request the organization approval for our OAuth app. Follow the steps [here](https://help.github.com/en/articles/requesting-organization-approval-for-oauth-apps)
+If you don't see the organization in the list of accounts on your Dashboard, it might be that it has the "Access Restricted" policy. In order to let The Graph view your organization, you need to request the organization approval for our OAuth app. Please follow the steps [here](https://help.github.com/en/articles/requesting-organization-approval-for-oauth-apps).
