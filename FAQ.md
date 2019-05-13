@@ -146,3 +146,7 @@ If you have your own smart contracts, and they are not on mainnet or testnet, us
 
 ## How long will my subgraph take to sync?
 Syncing largely depends on how many transactions the contracts have done. We have seen subgraphs finish in under 5 minutes. And we have seen them take between 10-20 hours. If you are creating a subgraph for an ERC20 token with hundreds of thousands of transactions, such as DAI, it could take a few days. There are a lot of factors that affect this, such as your Ethereum node you have chosen to connect to, and how complex the mappings are. 
+
+# Explorer 
+### I can't see my organization even though I granted access to The Graph on signup. 
+If you don't see the organization in the list of accounts, it might be that it has the "Access Restricted" policy. In order to let The Graph view your organization, you need to request the organization approval for our OAuth app. Follow the steps [here](https://help.github.com/en/articles/requesting-organization-approval-for-oauth-apps)
