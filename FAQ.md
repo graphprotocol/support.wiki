@@ -38,10 +38,6 @@ Yes! Please check out the [Origin subgraph](https://github.com/graphprotocol/ori
 
 You will need the IPFS content hash of the file you are looking for. These start with `Qm`. Then you can use `ipfs.cat(hash)` to read the file. See the [Origin subgraph](https://github.com/graphprotocol/origin-subgraph/blob/c1125ddc44570a86dbb33633110361d8b8102a08/src/mappings/listings.ts#L67) for an example.
 
-## Are large floating point numbers supported?
-
-We do not support arbitrary size floating point numbers yet. The best thing to do is to keep the number as a BigInt and use BigInt math as much as possible,. We are adding more functionality to our BigInt library, see [this issue](https://github.com/graphprotocol/graph-ts/issues/35).
-
 # GraphQL Schemas
 
 ## How do I represent Ethereum addresses in the GraphQL schema?
